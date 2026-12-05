@@ -15,9 +15,23 @@ and converted to Splunk SPL.
   Defender, shadow-copy deletion) are tested by replaying sample data.
 
 ## Rules
-| # | Technique | Rule file | Tested how | Result | False positives |
-|---|-----------|-----------|------------|--------|-----------------|
-| 1 | T1059.001 Encoded PowerShell | rules/... | Harmless encoded command | Fires | (notes) |
+| # | Technique | Tactic | Main log source | Test method |
+|---|-----------|--------|-----------------|-------------|
+| 1 | T1059.001 PowerShell | Execution | PowerShell 4104, Sysmon 1 | Host (harmless) |
+| 2 | T1547.001 Run keys | Persistence | Sysmon 13 | Host (harmless) |
+| 3 | T1053.005 Scheduled task | Persistence | Security 4698, Sysmon 1 | Host (harmless) |
+| 4 | T1136.001 Local account | Persistence | Security 4720, Sysmon 1 | Host (harmless) |
+| 5 | T1070.001 Clear event logs | Defense Evasion | Security 1102, Sysmon 1 | Replay |
+| 6 | T1003.001 LSASS memory | Credential Access | Sysmon 10 | Replay |
+| 7 | T1218.011 Rundll32 | Defense Evasion | Sysmon 1, 7 | Host (harmless) |
+| 8 | T1543.003 Windows service | Persistence | System 7045, Sysmon 1, 13 | Host (harmless) |
+| 9 | T1562.001 Disable security tools | Defense Evasion | Sysmon 1, 13 | Replay |
+| 10 | T1105 Ingress tool transfer | Command and Control | Sysmon 1, 3, 22 | Host (harmless) |
+| 11 | T1021.002 SMB admin shares | Lateral Movement | Security 5140, 4624 | Replay |
+| 12 | T1218.005 Mshta | Defense Evasion | Sysmon 1 | Host (harmless) |
+| 13 | T1490 Inhibit system recovery | Impact | Sysmon 1 | Replay |
+| 14 | T1197 BITS jobs | Defense Evasion | Sysmon 1 | Host (harmless) |
+| 15 | T1087 Account discovery | Discovery | Sysmon 1, Security 4688 | Host (harmless) |
 
 ## Setup log
 - 2026-12-01: Sysmon <version> installed with SwiftOnSecurity config.
