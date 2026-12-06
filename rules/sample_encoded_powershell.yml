@@ -1,0 +1,24 @@
+title: Encoded PowerShell Command Line
+id: 3ae26a80-af4d-491f-9e6a-a40f4a3362de
+status: experimental
+description: Detects PowerShell launched with an encoded command argument
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Ali El Gendy
+date: 2026/12/06
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - ' -enc '
+            - ' -encodedcommand '
+    condition: selection
+falsepositives:
+    - Admin scripts or software that uses encoded commands
+level: medium
