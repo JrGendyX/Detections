@@ -1,0 +1,24 @@
+title: Persistence Via Run Keys
+id: 3ae26a80-af4d-491f-9e6a-a40f4a3362dd
+status: experimental
+description: Detects registry values being set under the Run and RunOnce autostart keys
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Ali El Gendy
+date: 2026/12/08
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        TargetObject|contains:
+            - '\CurrentVersion\Run\'
+            - '\CurrentVersion\RunOnce\'
+    condition: selection
+falsepositives:
+    - Administrators or software installers that create autostart entries
+level: medium
