@@ -2,7 +2,7 @@
 
 **Purpose:** central collection of endpoint logs from a Windows 11 host into Splunk for detection testing.
 **Audience:** a person with administrator access and no prior context.
-**Last tested:** 2026-12-05
+**Last tested:** 2026-12-06
 **Tested on:** Windows 11 host, Sysmon [15.22], Splunk Universal Forwarder [10.6.0.5], Splunk Enterprise on a Debian VM
 
 ## Prerequisites
@@ -43,6 +43,7 @@ Run `whoami` on the host, then search `index=main EventCode=1 Image="*\\whoami.e
 | Nothing arrives | Wrong index name, or the index does not exist | Check index names in Splunk, Settings > Indexes |
 | Security log empty | Forwarder not running as Local System | Check the service account |
 | Fields missing on Sysmon events | Add-on for Sysmon not installed on the server | Install it and restart Splunk |
+| Events arrive but EventCode and Image fields are missing | Splunk Add-on for Sysmon or for Microsoft Windows not installed, or a custom sourcetype was set | Install both add-ons from Splunkbase (file install if the in-app install fails); do not set a custom sourcetype on the Sysmon input |
 
 ## Rollback
 - Uninstall Sysmon: `.\Sysmon64.exe -u`

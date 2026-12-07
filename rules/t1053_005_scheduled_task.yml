@@ -1,0 +1,24 @@
+title: Scheduled Task Creation
+id: 3ae26a80-af4d-491f-9e6a-a40f4a3362df
+status: experimental
+description: Detects creating scheduled tasks for persistence
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Ali El Gendy
+date: 2026/12/08
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\schtasks.exe'
+    selection_cmd:
+        CommandLine|contains: '/create'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators or software installers that create scheduled tasks
+level: high
