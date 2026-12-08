@@ -1,0 +1,28 @@
+title: LSASS Process Access With Credential-Dumping Access Rights
+id: c5c94f5a-f6ec-4d86-b3ef-5c84806c9e81
+status: experimental
+description: Detects a process opening lsass.exe with access rights commonly used to read credentials from memory
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess|contains:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    condition: selection
+falsepositives:
+    - Security and endpoint protection tools that read LSASS
+    - Backup and monitoring agents
+level: high
