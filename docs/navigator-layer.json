@@ -1,0 +1,114 @@
+{
+  "name": "Detections coverage (Sigma rules)",
+  "versions": {
+    "attack": "17",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by rules in this repo",
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "LSASS Process Access With Credential-Dumping Access Rights"
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Net Command Used To Connect To An Administrative Share"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Scheduled Task Creation"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Encoded PowerShell Command Line"
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Event Log Cleared With Wevtutil"
+    },
+    {
+      "techniqueID": "T1087",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Windows Account Discovery"
+    },
+    {
+      "techniqueID": "T1087.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Windows Account Discovery"
+    },
+    {
+      "techniqueID": "T1087.002",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Windows Account Discovery"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Certutil Used To Download A File"
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Local Account Creation With Net Command"
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "BITS Transfer Job Created Or Used To Download Files"
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Mshta Launching Scripts Or Remote Content"
+    },
+    {
+      "techniqueID": "T1218.011",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Rundll32 Launching Programs Or Script Content"
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Shadow Copies Deleted Or Recovery Disabled"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Windows Service Created With Sc.exe"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Persistence Via Run Keys"
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 1,
+      "color": "#2b7bba",
+      "comment": "Windows Defender Protection Disabled With Set-MpPreference"
+    }
+  ]
+}

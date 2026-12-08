@@ -36,3 +36,20 @@ and converted to Splunk SPL.
 ## Setup log
 - 2026-12-01: Sysmon <version> installed with SwiftOnSecurity config.
   Evidence: screenshots/sysmon-running.png
+
+## Results summary
+- Rules written and validated with sigma check: 15 of 15 planned 
+- Tested live on the lab host with harmless commands: [15]
+- Tested on replay data (Splunk attack_data): [1]
+- Written but not tested: [1]
+
+## Notes on the approach
+- Sigma rules are converted to Splunk SPL with sigma-cli (Splunk and Sysmon pipelines).
+- The converted queries needed two edits for this lab: `index=main` added, and the Sysmon source changed to `XmlWinEventLog:Microsoft-Windows-Sysmon/Operational` to match the forwarder.
+- Dangerous techniques (credential dumping, log clearing, shadow copy deletion) were not run on the host: replay data or non-destructive commands only.
+- Several tests prove that a command pattern is detected, not that a real attack would be caught. Where a test was a no-op or failed command, the table says so.
+
+## Known limitations
+- Single host, no production-like noise, so false-positive rates are not measured.
+- Some rules (for example LSASS access) would need allowlists in a real environment.
+![ATT&CK coverage](screenshots/attack-coverage.png)
