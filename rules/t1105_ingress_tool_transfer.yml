@@ -1,0 +1,26 @@
+title: Certutil Used To Download A File
+id: 5f121e4f-0ae9-48b5-b652-37350bd85a93
+status: experimental
+description: Detects certutil being used to transfer tools into a victim's device
+references:
+    - https://attack.mitre.org/techniques/T1105/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\certutil.exe'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'urlcache'
+            - 'http'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators using certutil to fetch certificates or CRLs
+    - Software installers that retrieve content with certutil
+level: medium
