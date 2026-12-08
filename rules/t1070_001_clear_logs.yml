@@ -1,0 +1,26 @@
+title: Event Log Cleared With Wevtutil
+id: c0b7b617-8f54-4f0b-be05-a9a40095c448
+status: experimental
+description: Detects wevtutil being used to clear an event log
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+author: Ali El Gendy
+date: 2026/12/08
+tags:
+    - attack.defense-evasion
+    - attack.t1070.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\wevtutil.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - ' cl '
+            - ' clear-log '
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators clearing logs during maintenance
+    - Log rotation or lab-reset scripts
+level: high

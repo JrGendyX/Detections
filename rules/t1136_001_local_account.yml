@@ -1,0 +1,28 @@
+title : Local Account Creation With Net Command
+id : 3ae26a80-af4d-491f-9e6a-a40f4a3362da
+status : experimental
+description : Local Account Creation With Net Command for persistence
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+author: Ali El Gendy
+date : 2026/12/08
+tags: 
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+   category: process_creation
+   product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'user'
+            - '/add'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators creating local accounts
+    - Provisioning scripts and imaging tools
+level: medium

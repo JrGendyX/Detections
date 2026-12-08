@@ -1,0 +1,29 @@
+title: Rundll32 Launching Programs Or Script Content
+id: 40c5a8c0-7b99-4a60-827b-2c514dd96d21
+status: experimental
+description: Detects rundll32 invoked with arguments commonly used to launch programs or run script content
+references:
+    - https://attack.mitre.org/techniques/T1218/011/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.defense-evasion
+    - attack.t1218.011
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\rundll32.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - 'javascript:'
+            - 'vbscript:'
+            - 'FileProtocolHandler'
+            - 'ShellExec_RunDLL'
+            - 'RunHTMLApplication'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Installers and legacy software that call FileProtocolHandler or ShellExec_RunDLL
+    - Administrators running rundll32 helpers
+level: medium

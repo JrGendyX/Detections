@@ -22,9 +22,9 @@ and converted to Splunk SPL.
 | 3 | T1053.005 Scheduled task | Persistence | Security 4698, Sysmon 1 | Host (harmless) |
 | 4 | T1136.001 Local account | Persistence | Security 4720, Sysmon 1 | Host (harmless) |
 | 5 | T1070.001 Clear event logs | Defense Evasion | Security 1102, Sysmon 1 | Replay |
-| 6 | T1003.001 LSASS memory | Credential Access | Sysmon 10 | Replay |
-| 7 | T1218.011 Rundll32 | Defense Evasion | Sysmon 1, 7 | Host (harmless) |
-| 8 | T1543.003 Windows service | Persistence | System 7045, Sysmon 1, 13 | Host (harmless) |
+| 6 | T1218.011 Rundll32 | Defense Evasion | Sysmon 1, 7 | Host (harmless) |
+| 7 | T1543.003 Windows service | Persistence | System 7045, Sysmon 1, 13 | Host (harmless) |
+| 8 | T1003.001 LSASS memory | Credential Access | Sysmon 10 | Replay |
 | 9 | T1562.001 Disable security tools | Defense Evasion | Sysmon 1, 13 | Replay |
 | 10 | T1105 Ingress tool transfer | Command and Control | Sysmon 1, 3, 22 | Host (harmless) |
 | 11 | T1021.002 SMB admin shares | Lateral Movement | Security 5140, 4624 | Replay |
