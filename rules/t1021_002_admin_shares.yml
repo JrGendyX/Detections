@@ -1,0 +1,30 @@
+title: Net Command Used To Connect To An Administrative Share
+id: bcdddca3-fab3-4531-b8b3-c41f5f08e589
+status: experimental
+description: Detects net.exe or net1.exe mapping to an administrative share such as C$ or ADMIN$, a common lateral movement step
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.lateral-movement
+    - attack.t1021.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_use:
+        CommandLine|contains: ' use '
+    selection_share:
+        CommandLine|contains:
+            - '\ADMIN$'
+            - '\C$'
+    condition: selection_img and selection_use and selection_share
+falsepositives:
+    - Administrators mapping administrative shares for maintenance
+    - Backup, imaging and software deployment scripts
+level: medium

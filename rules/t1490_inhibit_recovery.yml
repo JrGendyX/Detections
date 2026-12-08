@@ -1,0 +1,35 @@
+title: Shadow Copies Deleted Or Recovery Disabled
+id: b4fc08cb-f1f8-4fcb-a191-c46fa7db52ec
+status: experimental
+description: Detects commands that delete volume shadow copies or turn off Windows recovery, common before ransomware encryption
+references:
+    - https://attack.mitre.org/techniques/T1490/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_vssadmin:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    selection_bcdedit:
+        Image|endswith: '\bcdedit.exe'
+        CommandLine|contains|all:
+            - 'recoveryenabled'
+            - ' no'
+    condition: 1 of selection_*
+falsepositives:
+    - Administrators removing old shadow copies for disk space
+    - Backup and disk-cleanup tools that manage shadow copies
+level: high

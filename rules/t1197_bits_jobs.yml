@@ -1,0 +1,31 @@
+title: BITS Transfer Job Created Or Used To Download Files
+id: c7c26490-bf6f-4a6b-bdce-d25456b45b1d
+status: experimental
+description: Detects bitsadmin or PowerShell Start-BitsTransfer being used to download content, which attackers use for stealthy transfers and persistence
+references:
+    - https://attack.mitre.org/techniques/T1197/
+author: Ali El Gendy
+date: 2026/12/09
+tags:
+    - attack.defense-evasion
+    - attack.persistence
+    - attack.t1197
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_bitsadmin:
+        Image|endswith: '\bitsadmin.exe'
+        CommandLine|contains:
+            - ' /transfer '
+            - ' /addfile '
+    selection_ps:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains: 'Start-BitsTransfer'
+    condition: 1 of selection_*
+falsepositives:
+    - Software update and deployment tools that use BITS
+    - Administrators downloading files with bitsadmin or Start-BitsTransfer
+level: medium
