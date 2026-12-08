@@ -1,0 +1,60 @@
+
+title: Windows Account Discovery
+id: 7d92e8a1-3f65-4a21-9b78-108700000001
+status: experimental
+description: Detects common Windows commands and PowerShell cmdlets associated with local and domain account discovery.
+references:
+    - https://attack.mitre.org/techniques/T1087/
+author: Security Detection Engineering
+date: 2026/12/08
+tags:
+    - attack.discovery
+    - attack.t1087
+    - attack.t1087.001
+    - attack.t1087.002
+
+logsource:
+    category: process_creation
+    product: windows
+
+detection:
+    selection_net:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains:
+            - ' user'
+            - ' group'
+            - ' localgroup'
+
+    selection_whoami:
+        Image|endswith: '\whoami.exe'
+        CommandLine|contains:
+            - '/groups'
+            - '/all'
+            - '/priv'
+
+    selection_powershell:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains:
+            - 'Get-LocalUser'
+            - 'Get-LocalGroup'
+            - 'Get-ADUser'
+            - 'Get-ADGroupMember'
+
+    selection_dsquery:
+        Image|endswith: '\dsquery.exe'
+        CommandLine|contains:
+            - 'user'
+            - 'group'
+
+    condition: 1 of selection_*
+
+falsepositives:
+    - System administrators performing legitimate account audits
+    - IT support and identity management tools
+    - Active Directory administration
+
+level: medium
